@@ -1,0 +1,87 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Add Stock | GMPrints{% endblock %}
+
+{% block body %}
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success" style="background-color: #D4EDDA; color: #155724; padding: 10px; border: 1px solid #C3E6CB; border-radius: 5px; margin-bottom: 20px;">
+        {{ message }}
+    </div>
+{% endfor %}
+
+<div class="form-container" style="margin-bottom: 40px;">
+    <h1>Record New Stock for: {{ product.name }} ({{ product.size }})</h1>
+
+    {{ form_start(form) }}
+    <div class="form-grid">
+        <div>
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" value="{{ product.name }}" class="form-input" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Current Available Stock</label>
+                <input type="text" value="{{ product.totalStocks }}" class="form-input" readonly style="font-weight: bold; color: #D48632;">
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.date) }} 
+                {{ form_widget(form.date) }}
+                {{ form_errors(form.date) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.quantity) }} 
+                {{ form_widget(form.quantity) }}
+                {{ form_errors(form.quantity) }}
+            </div>
+        </div>
+
+        <div class="image-upload-area image-display-only" style="border: 2px solid #D48632; border-radius: 15px; background-color: #FCD280;">
+            {% if product.image %}
+                <img src="{{ asset('uploads/images/' ~ product.image) }}" 
+                     alt="{{ product.name }}" 
+                     class="current-image-preview">
+            {% else %}
+                <span class="plus-icon">+</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-save" style="background-color:#000; color:#FFEE00;">Record Stock Transaction</button>
+        <a href="{{ path('app_stocks_index') }}" class="btn-return">Return to Overview</a>
+    </div>
+    {{ form_end(form) }}
+</div>
+
+<hr style="border-top: 2px solid #D48632; margin: 40px 0;">
+
+<div class="form-container">
+    <h2 style="color: #2c2c2c;">Transaction History (Most Recent First)</h2>
+    
+    <table style="width:100%; border-collapse:collapse; font-size:0.9em;">
+        <thead style="background-color:#D48632; color:white;">
+            <tr>
+                <th style="padding:10px; text-align:left;">Date & Time</th>
+                <th style="padding:10px; text-align:center;">Quantity Added</th>
+                <th style="padding:10px; text-align:center;">Cumulative Total (Snapshot)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stock in historicalStocks %}
+                <tr style="background-color: {% if loop.index is odd %}#FFF8E1{% else %}#FFFFFF{% endif %}; border-bottom:1px solid #FCD280;">
+                    <td style="padding:10px;">{{ stock.date ? stock.date|date('Y-m-d H:i:s') : '' }}</td>
+                    <td style="padding:10px; text-align:center; color: green; font-weight: bold;">+{{ stock.quantity }}</td>
+                    <td style="padding:10px; text-align:center; font-weight: bold; color: #D48632;">{{ stock.stocks }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3" style="text-align:center; padding:20px;">No transactions recorded yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

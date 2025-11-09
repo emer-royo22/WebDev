@@ -1,0 +1,115 @@
+:root {
+    --primary: #D48632;
+    --black: #000000;
+    --yellow-light: #FEEED3;
+    --yellow-dark: #FCC966;
+    --gray1: #4C4C4C;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    background-color: #4C4C4C;
+    color: var(--gray1);
+}
+
+
+/* Page Picture  */
+.hero {
+    background: linear-gradient(180deg, var(--yellow-dark), var(--yellow-light));
+    text-align: center;
+    padding: 2rem 1rem 8rem; /* extra bottom padding so cards have room to overlap */
+    position: relative;
+}
+
+.hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--black);
+}
+
+
+.hero-heroimage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.hero-heroimage img {
+    width: 85%;           
+    max-width: 900px;     
+    border-radius: 18px;  
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+   
+}
+
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+    .hero-heroimage img {
+        width: 95%;
+        max-width: 480px;
+    }
+}
+
+
+/* about nga part*/
+
+.about-section {
+    background: #f5f5f5;
+    position: relative;
+    z-index: 2;
+    margin-top: -120px;  
+    padding: 0 1.5rem 3rem;
+}
+
+.about-section section {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+
+section {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--gray1);
+}

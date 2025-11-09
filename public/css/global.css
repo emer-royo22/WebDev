@@ -1,0 +1,93 @@
+/* ====== NAVBAR ====== */
+.navbar {
+    height: 70px;               /* fixed navbar height */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    background: linear-gradient(180deg, var(--yellow-dark), var(--yellow-light));
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 60px;     
+    padding: 0.3rem 0; 
+}
+
+
+.logo img {
+    max-height: 50px !important;  
+    width: auto !important;       
+    display: block;
+}
+  
+
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: var(--black);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+}
+
+.nav-icons a {
+    color: var(--black);
+    margin-left: 1rem;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.nav-icons a:hover {
+    color: var(--primary);
+}
+
+/* ====== FOOTER (shared across all pages) ====== */
+footer {
+    background: var(--black);
+    color: #fff;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.footer-links {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--yellow-dark);
+}

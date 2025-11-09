@@ -1,0 +1,192 @@
+
+.gm-dashboard .dashboard-heading {
+    font-family: 'Montserrat', sans-serif;
+    color: #000;
+    font-size: 2em;
+    font-weight: 700;
+    border-bottom: 4px solid #D48632;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+
+.gm-dashboard .dashboard-layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 25px;
+}
+
+/* LEFT SIDE: STAT CARDS */
+.gm-dashboard .dashboard-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.gm-dashboard .summary-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 18px 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform .18s ease, box-shadow .18s ease;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.gm-dashboard .summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+/* Icon */
+.gm-dashboard .summary-card i {
+    flex: 0 0 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6em;
+    color: #D48632;
+    background: rgba(212,134,50,0.07);
+    border-radius: 12px;
+}
+
+/* Text */
+.gm-dashboard .summary-text {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    min-width: 0;
+    gap: 4px;
+    padding-right: 6px;
+}
+
+.gm-dashboard .summary-text p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #7D7D7D;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.gm-dashboard .summary-text h3 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #000;
+    line-height: 1;
+}
+
+/* Accent Lines */
+.gm-dashboard .summary-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    border-radius: 15px 15px 0 0;
+}
+.card1::before { background: #F9C23C; }
+.card2::before { background: #3E92CC; }
+.card3::before { background: #28A745; }
+.card4::before { background: #17A2B8; }
+.card5::before { background: #DC3545; }
+.card6::before { background: #FCC966; }
+
+/* RIGHT SIDE */
+.gm-dashboard .dashboard-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gm-dashboard .widget-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.gm-dashboard .widget-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.gm-dashboard .widget-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1em;
+    color: #000;
+    border-bottom: 2px solid #D48632;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+.gm-dashboard .chart-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.gm-dashboard .chart-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #000;
+    border-bottom: 2px solid #D48632;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+.gm-dashboard .chart-placeholder {
+    background: linear-gradient(145deg, #FCD280, #FEEED3);
+    border-radius: 10px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4C4C4C;
+    font-style: italic;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .gm-dashboard .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+    .gm-dashboard .widget-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* === STOCK ALERT === */
+.low-stock-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.low-stock-list li {
+    background: #FFF3CD;
+    border-left: 5px solid #DC3545;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.low-stock-list li strong {
+    color: #000;
+}
+
+.low-stock-list .low-count {
+    font-weight: bold;
+    color: #DC3545;
+}

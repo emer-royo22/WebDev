@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: gmdatabase
+      MYSQL_USER: royo22
+      MYSQL_PASSWORD: password22
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - gmnetwork_default
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: royo22
+      PMA_PASSWORD: password22
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - gmnetwork_default
+
+volumes:
+  mysql_data:
+
+networks:
+  gmnetwork_default:
+    driver: bridge

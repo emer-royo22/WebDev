@@ -3,15 +3,56 @@
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link rel="icon" href="{{ asset('images/logo.png') }}">
+        
         {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
+            <link rel="stylesheet" href="{{ asset('css/global.css') }}">
         {% endblock %}
 
+
         {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
+            {{ encore_entry_script_tags('app') }}
         {% endblock %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <header class="navbar">
+            <a href="{{ path('home') }}" class="logo">
+                <img src="{{ asset('images/gm prints.png') }}" alt="GM Prints Logo">
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li> <a href="{{ path('home') }}" 
+                        class="{{ app.request.attributes.get('_route') == 'home' ? 'active' : '' }}">
+                         Home
+                    </a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="{{ path('about') }}" 
+                        class="{{ app.request.attributes.get('_route') == 'about' ? 'active' : '' }}">
+                        About
+                     </a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <a href="#"><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="#"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </header>
+
+       
+        <main>
+            {% block body %}{% endblock %}
+        </main>
+
+       
+        <footer>
+            <p>&copy; {{ "now"|date("Y") }} {{ company|default("GM Prints") }}. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#"><i class="fa-brands fa-facebook"></i> GM Prints</a>
+                <a href="mailto:gmprints@gmail.com"><i class="fa-solid fa-envelope"></i> gmprints@gmail.com</a>
+                <a href="tel:+639061234890"><i class="fa-solid fa-phone"></i> +63 906 1234 890</a>
+            </div>
+        </footer>
     </body>
 </html>

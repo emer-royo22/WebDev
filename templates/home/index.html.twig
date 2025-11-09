@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home | {{ company }}{% endblock %}
+
+{% block body %}
+
+<!-- Banner Section -->
+<section class="banner">
+    <div class="banner-content">
+        <h1>Welcome to {{ company }}</h1>
+        <p>Your Budget Friendly Print Solutions</p>
+        <a href="{{ path('about') }}" class="btn">Learn More</a>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured">
+    <h2>Featured Products</h2>
+    <div class="card-container">
+        <div class="card">T-Shirts Printing</div>
+        <div class="card">Mugs & Tumblers</div>
+        <div class="card">Caps & Bags</div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="services">
+    <h2>Our Services</h2>
+    <div class="card-container">
+        <div class="card">Custom Logo Design</div>
+        <div class="card">Business Printing</div>
+        <div class="card">Promotional Materials</div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing">
+    <h2>Pricing</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Basic</h3>
+            <p>₱500 / project</p>
+        </div>
+        <div class="card">
+            <h3>Standard</h3>
+            <p>₱1500 / project</p>
+        </div>
+        <div class="card">
+            <h3>Premium</h3>
+            <p>₱3000 / project</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

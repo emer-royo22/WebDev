@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About Us | GM Prints{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/about.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% endblock %}
+
+{% block body %}
+
+<!-- HERO SECTION -->
+<header class="hero">
+    <h1>ABOUT GM PRINTS</h1>
+
+    <div class="hero-heroimage">
+        <img src="{{ asset('images/Untitled12_20250923114227.png') }}" alt="GM Prints products preview">
+    </div>
+</header>
+
+
+<!-- ABOUT CARDS -->
+<section>
+    <div class="card">
+        <h2><i class="fa-solid fa-bullseye"></i> Our Mission</h2>
+        <p>
+            At <strong>{{ company }}</strong>, we aim to provide high-quality brand and personal designs
+            while promoting functionality and uniqueness. Our goal is to help clients
+            build their identity with professional and budget-friendly printing solutions.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2><i class="fa-solid fa-users"></i> Who We Are</h2>
+        <p>
+            {{ company }} is your trusted partner in branding and design.
+            We ensure consistency across web, social media, and print materials
+            by following our carefully crafted brand guidelines in typography,
+            colors, and design standards.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2><i class="fa-solid fa-award"></i> Why Choose Us</h2>
+        <p>
+            We believe that maintaining brand consistency builds <strong>identity, trust, and recognition</strong>.
+            From business logos to promotional materials, our professional team
+            ensures your brand always stands out.
+        </p>
+    </div>
+</section>
+
+
+{% endblock %}

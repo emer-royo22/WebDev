@@ -1,0 +1,102 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Dashboard | GMPrints Admin{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="gm-dashboard">
+    <h1 class="dashboard-heading">Dashboard Overview</h1>
+
+    <div class="dashboard-layout">
+
+        <div class="dashboard-left">
+            <div class="summary-card card1">
+                <i class="fa-solid fa-chart-column"></i>
+                <div class="summary-text">
+                    <p>Monthly Sales</p>
+                    <h3>₱{{ monthly_sales|default('0.00') }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card card2">
+                <i class="fa-solid fa-receipt"></i>
+                <div class="summary-text">
+                    <p>Sales Today</p>
+                    <h3>₱{{ daily_sales|default('0.00') }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card card3">
+                <i class="fa-solid fa-cubes"></i>
+                <div class="summary-text">
+                    <p>Total Products</p>
+                    <h3>{{ total_products|default('12') }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card card4">
+                <i class="fa-solid fa-users"></i>
+                <div class="summary-text">
+                    <p>Total Users</p>
+                    <h3>{{ total_users|default('0') }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card card5">
+                <i class="fa-solid fa-truck"></i>
+                <div class="summary-text">
+                    <p>Total Orders</p>
+                    <h3>{{ total_orders|default('0') }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card card6">
+                <i class="fa-solid fa-list-check"></i>
+                <div class="summary-text">
+                    <p>Pending Tasks</p>
+                    <h3>{{ pending_tasks|default('0') }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-right">
+            <div class="widget-container">
+                <div class="widget-card">
+                    <h2>Recent Orders</h2>
+                    <p>No Orders Yet.</p>
+                </div>
+
+                <div class="widget-card">
+                     <h2>Stock Alerts</h2>
+
+                    {% if low_stocks is not empty %}
+                        <ul class="low-stock-list">
+                    {% for stock in low_stocks %}
+                        <li>
+                        <strong>{{ stock.name }}</strong>
+                             — Only <span class="low-count">{{ stock.totalStocks }}</span> left!
+                        </li>
+                    {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>All stocks are sufficient</p>
+                    {% endif %}
+                </div>
+
+
+            </div>
+
+            <div class="chart-card">
+                <h2>Monthly Sales Performance</h2>
+                <div class="chart-placeholder">
+                    <p>No Data to Visualize</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

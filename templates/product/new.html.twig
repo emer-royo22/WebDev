@@ -1,0 +1,94 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}New Product{% endblock %}
+
+{% block body %}
+
+<div class="form-container">
+    <h1>Create New Product</h1>
+
+    {{ form_start(form) }}
+    <div class="form-grid">
+        <div class="form-left">
+            <div class="form-group">
+                {{ form_label(form.Name) }}
+                {{ form_widget(form.Name, {'attr': {'class': 'form-input'}}) }}
+                {{ form_errors(form.Name) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.Size) }}
+                {{ form_widget(form.Size, {'attr': {'class': 'form-input'}}) }}
+                {{ form_errors(form.Size) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.Price) }}
+                {{ form_widget(form.Price, {'attr': {'class': 'form-input'}}) }}
+                {{ form_errors(form.Price) }}
+            </div>
+        </div>
+
+        <div class="form-right">
+            <div class="image-upload-area">
+                <label for="{{ form.image.vars.id }}" class="image-upload-label">
+                    
+                    
+                    <img 
+                        id="image-preview" 
+                        src="" 
+                        alt="Image Preview" 
+                        class="current-image-preview"
+                        style="display:none;" 
+                    >
+                    
+                    
+                    <span class="plus-icon" style="display:block;">+</span>
+                    
+                </label>
+                
+                
+                {{ form_widget(form.image, {'attr': {
+                    'class': 'hidden-file-input',
+                    'onchange': 'previewFile(this)'
+                }}) }}
+                {{ form_errors(form.image) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-save">Save</button>
+        <a href="{{ path('app_product_index') }}" class="btn-return">Return</a>
+    </div>
+    {{ form_end(form) }}
+</div>
+
+
+<script>
+    function previewFile(input) {
+        
+        const preview = document.getElementById('image-preview');
+        
+        const plusIcon = document.querySelector('.image-upload-area .plus-icon');
+        
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block'; 
+                if (plusIcon) {
+                    plusIcon.style.display = 'none'; 
+                }
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        } else {
+            preview.src = '';
+            preview.style.display = 'none'; 
+            if (plusIcon) {
+                plusIcon.style.display = 'block'; 
+            }
+        }
+    }
+</script>
+{% endblock %}
